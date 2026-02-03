@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Duties</title>
+</head>
+<body>
+
+<h2>My Assigned Duties</h2>
+
+<table border="1" cellpadding="8">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Assigned By</th>
+    </tr>
+    </thead>
+    <tbody id="data"></tbody>
+</table>
+
+<script>
+    if (localStorage.getItem("role") !== "EMPLOYEE") {
+        alert("Access Denied");
+        window.location.href = "login.html";
+    }
+
+    const employeeId = prompt("Enter your Employee ID");
+
+    fetch(`http://localhost:8080/employee/viewduties?empId=${employeeId}`, {
+        headers: {
+            "Authorization": "Bearer " + localStorage.getItem("token")
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        let rows = "";
+        data.forEach(d => {
+            rows += `
+                <tr>
+                    <td>${d.id}</td>
+                    <td>${d.title}</td>
+                    <td>${d.description}</td>
+                    <td>${d.manager?.username || d.admin?.username}</td>
+                </tr>`;
+        });
+        document.getElementById("data").innerHTML = rows;
+    });
+</script>
+
+</body>
+</html>

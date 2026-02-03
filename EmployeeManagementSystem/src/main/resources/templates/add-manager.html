@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Manager</title>
+</head>
+<body>
+
+<h2>Add Manager</h2>
+
+<input id="username" placeholder="Username"><br><br>
+<input id="email" placeholder="Email"><br><br>
+<input id="password" type="password" placeholder="Password"><br><br>
+<input id="department" placeholder="Department"><br><br>
+<input id="contact" placeholder="Contact"><br><br>
+
+<button onclick="addManager()">Add Manager</button>
+<p id="msg"></p>
+
+<script>
+    if (localStorage.getItem("role") !== "ADMIN") {
+        alert("Access Denied");
+        window.location.href = "login.html";
+    }
+
+    async function addManager() {
+        const manager = {
+            username: username.value,
+            email: email.value,
+            password: password.value,
+            department: department.value,
+            contact: contact.value
+        };
+
+        const res = await fetch("http://localhost:8080/admin/addmanager", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + localStorage.getItem("token")
+            },
+            body: JSON.stringify(manager)
+        });
+
+        const text = await res.text();
+        document.getElementById("msg").innerText = text;
+    }
+</script>
+
+</body>
+</html>

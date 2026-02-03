@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        a { display: block; margin: 10px 0; }
+        button { margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Admin Dashboard</h1>
+
+<a href="add-manager.html">➕ Add Manager</a>
+<a href="view-managers.html">👨‍💼 View Managers</a>
+<a href="view-employees.html">👨‍👩‍👧 View Employees</a>
+
+<button onclick="logout()">Logout</button>
+
+<script>
+    if (localStorage.getItem("role") !== "ADMIN") {
+        alert("Access Denied");
+        window.location.href = "login.html";
+    }
+
+    function logout() {
+        localStorage.clear();
+        window.location.href = "login.html";
+    }
+</script>
+
+</body>
+</html>

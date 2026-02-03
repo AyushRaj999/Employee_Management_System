@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Managers</title>
+</head>
+<body>
+
+<h2>All Managers</h2>
+<table border="1" cellpadding="8">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Contact</th>
+    </tr>
+    </thead>
+    <tbody id="data"></tbody>
+</table>
+
+<script>
+    if (localStorage.getItem("role") !== "ADMIN") {
+        alert("Access Denied");
+        window.location.href = "login.html";
+    }
+
+    fetch("http://localhost:8080/admin/viewallmanager", {
+        headers: {
+            "Authorization": "Bearer " + localStorage.getItem("token")
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        let rows = "";
+        data.forEach(m => {
+            rows += `
+                <tr>
+                    <td>${m.id}</td>
+                    <td>${m.username}</td>
+                    <td>${m.email}</td>
+                    <td>${m.department}</td>
+                    <td>${m.contact}</td>
+                </tr>`;
+        });
+        document.getElementById("data").innerHTML = rows;
+    });
+</script>
+
+</body>
+</html>

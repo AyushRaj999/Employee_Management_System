@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leave Status</title>
+</head>
+<body>
+
+<h2>My Leave Applications</h2>
+
+<table border="1" cellpadding="8">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Reason</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody id="data"></tbody>
+</table>
+
+<script>
+    if (localStorage.getItem("role") !== "EMPLOYEE") {
+        alert("Access Denied");
+        window.location.href = "login.html";
+    }
+
+    const employeeId = prompt("Enter your Employee ID");
+
+    fetch(`http://localhost:8080/employee/viewleaves?empId=${employeeId}`, {
+        headers: {
+            "Authorization": "Bearer " + localStorage.getItem("token")
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        let rows = "";
+        data.forEach(l => {
+            rows += `
+                <tr>
+                    <td>${l.id}</td>
+                    <td>${l.startDate}</td>
+                    <td>${l.endDate}</td>
+                    <td>${l.reason}</td>
+                    <td>${l.status}</td>
+                </tr>`;
+        });
+        document.getElementById("data").innerHTML = rows;
+    });
+</script>
+
+</body>
+</html>

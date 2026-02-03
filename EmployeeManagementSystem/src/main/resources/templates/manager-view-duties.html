@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assigned Duties</title>
+</head>
+<body>
+
+<h2>Duties Assigned By You</h2>
+
+<table border="1" cellpadding="8">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Employee</th>
+    </tr>
+    </thead>
+    <tbody id="data"></tbody>
+</table>
+
+<script>
+    if (localStorage.getItem("role") !== "MANAGER") {
+        alert("Access Denied");
+        window.location.href = "login.html";
+    }
+
+    const managerId = prompt("Enter your Manager ID");
+
+    fetch(`http://localhost:8080/manager/viewassignedduties?managerId=${managerId}`, {
+        headers: {
+            "Authorization": "Bearer " + localStorage.getItem("token")
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        let rows = "";
+        data.forEach(d => {
+            rows += `
+                <tr>
+                    <td>${d.id}</td>
+                    <td>${d.title}</td>
+                    <td>${d.description}</td>
+                    <td>${d.employee?.name || "-"}</td>
+                </tr>`;
+        });
+        document.getElementById("data").innerHTML = rows;
+    });
+</script>
+
+</body>
+</html>

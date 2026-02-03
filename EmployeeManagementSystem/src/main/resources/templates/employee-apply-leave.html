@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply Leave</title>
+</head>
+<body>
+
+<h2>Apply Leave</h2>
+
+<input type="date" id="startDate"><br><br>
+<input type="date" id="endDate"><br><br>
+<textarea id="reason" placeholder="Reason"></textarea><br><br>
+
+<button onclick="applyLeave()">Apply Leave</button>
+<p id="msg"></p>
+
+<script>
+    if (localStorage.getItem("role") !== "EMPLOYEE") {
+        alert("Access Denied");
+        window.location.href = "login.html";
+    }
+
+    async function applyLeave() {
+        const leave = {
+            startDate: startDate.value,
+            endDate: endDate.value,
+            reason: reason.value
+        };
+
+        const employeeId = prompt("Enter your Employee ID");
+
+        const res = await fetch(
+            `http://localhost:8080/employee/applyleave?empId=${employeeId}`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + localStorage.getItem("token")
+                },
+                body: JSON.stringify(leave)
+            }
+        );
+
+        document.getElementById("msg").innerText = await res.text();
+    }
+</script>
+
+</body>
+</html>

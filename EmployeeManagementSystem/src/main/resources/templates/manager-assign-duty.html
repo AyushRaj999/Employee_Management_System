@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assign Duty</title>
+</head>
+<body>
+
+<h2>Assign Duty to Employee</h2>
+
+<input id="employeeId" placeholder="Employee ID"><br><br>
+<input id="managerId" placeholder="Your Manager ID"><br><br>
+<input id="title" placeholder="Duty Title"><br><br>
+<textarea id="description" placeholder="Duty Description"></textarea><br><br>
+
+<button onclick="assignDuty()">Assign Duty</button>
+<p id="msg"></p>
+
+<script>
+    if (localStorage.getItem("role") !== "MANAGER") {
+        alert("Access Denied");
+        window.location.href = "login.html";
+    }
+
+    async function assignDuty() {
+        const duty = {
+            title: title.value,
+            description: description.value
+        };
+
+        const res = await fetch(
+            `http://localhost:8080/manager/assigndutytoemployee?employeeId=${employeeId.value}&managerId=${managerId.value}`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + localStorage.getItem("token")
+                },
+                body: JSON.stringify(duty)
+            }
+        );
+
+        document.getElementById("msg").innerText = await res.text();
+    }
+</script>
+
+</body>
+</html>
